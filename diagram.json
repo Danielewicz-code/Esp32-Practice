@@ -12,7 +12,7 @@
     [ "esp:RX0", "$serialMonitor:TX", "", [] ],
     [ "led1:A", "esp:D12", "red", [] ],
     [ "led1:C", "esp:GND", "black", [] ],
-    [ "dht1:SDA", "esp:D15", "green", [ "v0" ] ],
+    [ "dht1:SDA", "esp:D4", "green", [ "v0" ] ],
     [ "dht1:VCC", "esp:3V3", "red", [ "v0" ] ],
     [ "dht1:GND", "esp:GND.1", "black", [ "v0" ] ]
   ]
