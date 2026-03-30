@@ -7,6 +7,8 @@ Initializor: Contains the setup code for the current temperature/humidity sensor
 DHT22 Sensor C-Driver
 [Open dht22_sensor.c](main\dht22\dht22_sensor.c)
 
+Sources: https://cdn.sparkfun.com/assets/f/7/d/9/c/DHT22.pdf
+
 Module: Built from scratch to request and process temperature and humidity readings.
 
 Task Locking: The OS is locked in a task to ensure synchronization during data reading.

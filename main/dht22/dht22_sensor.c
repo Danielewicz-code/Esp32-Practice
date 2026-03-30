@@ -39,7 +39,7 @@ static int wait_for_pin_state(int expected_state) {
     return (int)(esp_timer_get_time() - start_time);
 }
 
-void dht22_read_data(float *temperature, float *humidity){
+bool dht22_read_data(float *temperature, float *humidity){
 
     // init the 40 bits the sensor gives for processing
     // 16 hum, 16 temp, 8 check-sum for accurracy
@@ -58,16 +58,16 @@ void dht22_read_data(float *temperature, float *humidity){
     // Handshake: LOW (80us) -> HIGH (80us) -> LOW (Start of data)
     if (wait_for_pin_state(0) == -1 || wait_for_pin_state(1) == -1 || wait_for_pin_state(0) == -1) {
         taskEXIT_CRITICAL(&dhtMux);
-        return; 
+        return false; 
     }
 
     // read the 40 bits
     for(int i = 0; i < 40; i++){
-        if (wait_for_pin_state(1) == -1) { taskEXIT_CRITICAL(&dhtMux); return; }
+        if (wait_for_pin_state(1) == -1) { taskEXIT_CRITICAL(&dhtMux); return false; }
 
         int64_t pulse_start = esp_timer_get_time();
 
-        if (wait_for_pin_state(0) == -1) { taskEXIT_CRITICAL(&dhtMux); return; }
+        if (wait_for_pin_state(0) == -1) { taskEXIT_CRITICAL(&dhtMux); return false; }
 
         int pulse_duration = (int)(esp_timer_get_time() - pulse_start);
 
@@ -97,5 +97,9 @@ void dht22_read_data(float *temperature, float *humidity){
         } else{
             *temperature = raw_temp / 10.0f;
         }
+    } else{
+        return false;
     }
+    
+    return true;
 }

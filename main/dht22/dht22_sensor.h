@@ -4,6 +4,6 @@
 #define DHT_PIN GPIO_NUM_4
 
 void dht22_setup();
-void dht22_read_data(float *temperature, float *humidity);
+bool dht22_read_data(float *temperature, float *humidity);
 
 #endif 
